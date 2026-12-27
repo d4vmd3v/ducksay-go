@@ -150,6 +150,41 @@ func TestRenderCustom(t *testing.T) {
 	}
 }
 
+func TestRenderMultiLine(t *testing.T) {
+	// Block comment (HTML) Mono style with 3 wrapped lines
+	gotHTML := Render("one two three", 5)
+	wantHTML := "<!--        _\n" +
+		"        .__(.)< (one\n" +
+		"         \\___)    two\n" +
+		"                  three)\n" +
+		" ~~~~~~~~~~~~~~~~~~-->\n"
+	if gotHTML != wantHTML {
+		t.Errorf("Render HTML multiline mismatch:\ngot:\n%q\nwant:\n%q", gotHTML, wantHTML)
+	}
+
+	// Line comment (Go) Mono style with 3 wrapped lines
+	gotGo := RenderCustom("one two three", 5, StyleMono, "go", "", "")
+	wantGo := "//          _\n" +
+		"//      .__(.)< (one\n" +
+		"//       \\___)    two\n" +
+		"//                three)\n" +
+		"// ~~~~~~~~~~~~~~~~~~\n"
+	if gotGo != wantGo {
+		t.Errorf("RenderCustom Go multiline mismatch:\ngot:\n%q\nwant:\n%q", gotGo, wantGo)
+	}
+
+	// Twitter style with 3 wrapped lines
+	gotTwitter := RenderWithStyle("one two three", 5, StyleTwitter)
+	wantTwitter := "<!--         _\n" +
+		"        .__( . )< (one\n" +
+		"         \\___)     two\n" +
+		"                   three)\n" +
+		" ~~~~~~~~~~~~~~~~~~-->\n"
+	if gotTwitter != wantTwitter {
+		t.Errorf("RenderWithStyle Twitter multiline mismatch:\ngot:\n%q\nwant:\n%q", gotTwitter, wantTwitter)
+	}
+}
+
 func TestParseHexColor(t *testing.T) {
 	tests := []struct {
 		input    string

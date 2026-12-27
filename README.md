@@ -45,7 +45,7 @@ Or install it directly to your `$GOPATH/bin`:
 go install
 ```
 
-Or just [get the binary from Releases](https://github.com/dmx3377/ducksay-go/releases) if you don't want to install Go on your machine.
+Or just [get the binary from Releases](https://github.com/d4vmd3v/ducksay-go/releases) if you don't want to install Go on your machine.
 
 ## Usage
 

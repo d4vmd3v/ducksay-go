@@ -195,24 +195,43 @@ func renderDuckCustom(lines []string, duckStyle Style, prefix, suffix string, is
 
 	if len(lines) > 1 {
 		output.WriteByte('\n')
+		extraTextLen := 9 + utf8.RuneCountInString(duckBodyStr) + utf8.RuneCountInString(contGap)
+		var extraIndent string
 		if isBlock {
-			output.WriteString(bodyIndent)
+			extraIndent = strings.Repeat(" ", extraTextLen)
 		} else {
-			output.WriteString(colorText(prefix, bubbleColor))
-			output.WriteString(bodyIndent)
-		}
-		output.WriteString(colorText(duckBodyStr, duckColor))
-		output.WriteString(contGap)
-
-		var rest strings.Builder
-		for i, line := range lines[1:] {
-			if i > 0 {
-				rest.WriteByte(' ')
+			extraLen := extraTextLen - pLen
+			if extraLen < 0 {
+				extraLen = 0
 			}
-			rest.WriteString(line)
+			extraIndent = strings.Repeat(" ", extraLen)
 		}
-		output.WriteString(colorText(rest.String(), bubbleColor))
-		output.WriteString(colorText(")\n", bubbleColor))
+
+		for i, line := range lines[1:] {
+			if i == 0 {
+				if isBlock {
+					output.WriteString(bodyIndent)
+				} else {
+					output.WriteString(colorText(prefix, bubbleColor))
+					output.WriteString(bodyIndent)
+				}
+				output.WriteString(colorText(duckBodyStr, duckColor))
+				output.WriteString(contGap)
+			} else {
+				if isBlock {
+					output.WriteString(extraIndent)
+				} else {
+					output.WriteString(colorText(prefix, bubbleColor))
+					output.WriteString(extraIndent)
+				}
+			}
+			output.WriteString(colorText(line, bubbleColor))
+			if i == len(lines[1:])-1 {
+				output.WriteString(colorText(")\n", bubbleColor))
+			} else {
+				output.WriteByte('\n')
+			}
+		}
 	} else {
 		output.WriteString(colorText(")\n", bubbleColor))
 		if isBlock {
